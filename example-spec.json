@@ -1,0 +1,23 @@
+{
+  "goal": "Utility-scale solar PV, US, grid-connected: flat, sunny, empty land close to existing generation",
+  "_note": "The grid-aware version of solar-farm.json. Uses the EIA-860 plant layer (dist_power_plant_km, power_mw_100km) in place of the old dist_city_km proxy for transmission cost. US only: the grid features are NULL elsewhere, and countries pins the search to the US so the percentiles are computed on US land. Substation and transmission-line distance are NOT in the atlas yet (no national open source since HIFLD's 2025 shutdown), so 'close to a plant' is the best available proxy for 'close to a wire'.",
+  "countries": ["USA"],
+  "constraints": [
+    { "feature": "slope_deg", "op": "<=", "value": 5 },
+    { "feature": "solar_kwh_m2_day", "op": ">=", "value": 4.5 },
+    { "feature": "pop_density_km2", "op": "<=", "value": 50 },
+    { "feature": "dist_power_plant_km", "op": "<=", "value": 50 },
+    { "feature": "cyclone_max_kt", "op": "<=", "value": 100 }
+  ],
+  "preferences": [
+    { "feature": "solar_kwh_m2_day", "direction": "high", "weight": 5 },
+    { "feature": "dist_power_plant_km", "direction": "low", "weight": 4 },
+    { "feature": "power_mw_100km", "direction": "high", "weight": 2 },
+    { "feature": "slope_deg", "direction": "low", "weight": 2 },
+    { "feature": "pop_density_km2", "direction": "low", "weight": 2 },
+    { "feature": "dist_city_km", "direction": "low", "weight": 1 },
+    { "feature": "temp_warmest_c", "direction": "low", "weight": 1 },
+    { "feature": "precip_mm", "direction": "low", "weight": 1 }
+  ],
+  "top_k": 60
+}
